@@ -46,16 +46,17 @@ document.addEventListener('DOMContentLoaded', () => {
   L.polygon(redZone, { color: '#dc3545' }).bindPopup('Красная зона: Доставка 350₽').addTo(map);
 
   // Меню пицц
-  const pizzas = [
-    { name: 'Маргарита', desc: 'Классическая пицца с томатным соусом и моцареллой.', price: 300 },
-    { name: 'Пепперони', desc: 'Острый вариант с колбасой пепперони.', price: 350 },
-    { name: 'Четыре сыра', desc: 'Изобилие сырных вкусов.', price: 400 },
-    { name: 'Гавайская', desc: 'Сочетание ананаса и ветчины.', price: 450 },
-    { name: 'Вегетарианская', desc: 'Свежие овощи и зелень.', price: 380 },
-    { name: 'Баварская', desc: 'Колбаски, лук и специи.', price: 420 },
-    { name: 'Доннер', desc: 'Мясо, помидоры, фирменный соус.', price: 480 },
-    { name: 'Цезарь', desc: 'Курица, листья салата, чесночный соус.', price: 430 }
+   const pizzas = [
+    { name: 'Маргарита', desc: 'Классическая пицца с томатным соусом и моцареллой.', price: 300, img: 'https://unsplash.com' },
+    { name: 'Пепперони', desc: 'Острый вариант с пикантной колбасой пепперони.', price: 350, img: 'https://unsplash.com' },
+    { name: 'Четыре сыра', desc: 'Моцарелла, пармезан, горгонзола и чеддер.', price: 400, img: 'https://unsplash.com' },
+    { name: 'Гавайская', desc: 'Сочное сочетание сладкого ананаса и ветчины.', price: 450, img: 'https://unsplash.com' },
+    { name: 'Вегетарианская', desc: 'Свежие шампиньоны, перец, томаты и маслины.', price: 380, img: 'https://unsplash.com' },
+    { name: 'Баварская', desc: 'Охотничьи колбаски, красный лук и горчичный соус.', price: 420, img: 'https://unsplash.com' },
+    { name: 'Мясная', desc: 'Говядина, бекон, пепперони и томатный соус.', price: 480, img: 'https://unsplash.com' },
+    { name: 'Цезарь', desc: 'Нежное куриное филе, листья салата и пармезан.', price: 430, img: 'https://unsplash.com' }
   ];
+
 
   pizzas.forEach(pizza => {
     const pizzaItem = document.createElement('div');
