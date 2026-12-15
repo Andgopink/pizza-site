@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Печь и Тесто | Пиццерия</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Подключение Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <header class="sticky-header">
+        <h1>Печь и Тесто</h1>
+        <nav>
+            <ul>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#delivery-zones">Зоны доставки</a></li>
+                <li><a href="#jobs">Вакансии</a></li>
+            </ul>
+        </nav>
+        <div class="cart-button">
+            Корзина (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <main>
+        <section id="menu">
+            <h2>Наше меню</h2>
+            <div class="pizza-list"></div>
+        </section>
+
+        <section id="delivery-zones">
+            <h2>Наши зоны доставки</h2>
+            <div id="map"></div>
+            <form id="zone-form">
+                <label for="zone">Выберите зону:</label>
+                <select id="zone-select">
+                    <option value="">Выберите зону</option>
+                    <option value="green">Бесплатно от 800₽</option>
+                    <option value="yellow">200₽ доставка</option>
+                    <option value="red">350₽ доставка</option>
+                </select>
+            </form>
+        </section>
+
+        <section id="jobs">
+            <h2>Работа у нас</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-target="courier">Курьерам</button>
+                <button class="tab-btn" data-target="pizzamaker">Пиццемейкерам</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="courier">
+                    <h3>Доход курьера</h3>
+                    <div class="calculator">
+                        <input type="range" min="2" max="7" value="2" id="shifts-range">
+                        <output for="shifts-range" id="shifts-value">2 смены</output>
+                        <select id="transport-type">
+                            <option value="bike">На велосипеде</option>
+                            <option value="car">На автомобиле</option>
+                        </select>
+                        <p>Ваш доход: <span id="income-result">0₽</span></p>
+                    </div>
+                    <form id="job-app-courier">
+                        <label for="role">Должность:</label>
+                        <input type="text" id="role" value="Курайер" readonly>
+                        <label for="name">Имя:</label>
+                        <input type="text" id="name">
+                        <label for="contact">Телефон или ник в Telegram:</label>
+                        <input type="text" id="contact">
+                        <button type="submit">Откликнуться</button>
+                    </form>
+                </div>
+                <div class="tab-pane" id="pizzamaker">
+                    <h3>Доход пиццемейкера</h3>
+                    <div class="calculator">
+                        <input type="range" min="2" max="7" value="2" id="shifts-range-maker">
+                        <output for="shifts-range-maker" id="shifts-value-maker">2 смены</output>
+                        <select id="schedule-type">
+                            <option value="day">Дневной график</option>
+                            <option value="night">Ночной график</option>
+                        </select>
+                        <p>Ваш доход: <span id="income-result-maker">0₽</span></p>
+                    </div>
+                    <form id="job-app-maker">
+                        <label for="role-maker">Должность:</label>
+                        <input type="text" id="role-maker" value="Пиццемейкер" readonly>
+                        <label for="name-maker">Имя:</label>
+                        <input type="text" id="name-maker">
+                        <label for="contact-maker">Телефон или ник в Telegram:</label>
+                        <input type="text" id="contact-maker">
+                        <button type="submit">Откликнуться</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <aside id="cart-sidebar">
+            <h2>Корзина</h2>
+            <form id="checkout-form">
+                <label for="customer-name">Имя:</label>
+                <input type="text" id="customer-name">
+                <label for="customer-phone">Телефон:</label>
+                <input type="text" id="customer-phone">
+                <label for="customer-address">Адрес:</label>
+                <textarea id="customer-address"></textarea>
+                <label for="zone-selected">Выбор зоны доставки:</label>
+                <select id="zone-selected"></select>
+                <label for="comment">Комментарий:</label>
+                <textarea id="comment"></textarea>
+                <p>Итоговая сумма: <span id="total-sum">0₽</span></p>
+                <button type="submit">Оформить заказ</button>
+            </form>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
