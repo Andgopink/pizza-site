@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const zoneSelectMap = document.getElementById('zone-select');
   const zoneSelectCart = document.getElementById('zone-selected');
 
+  // Открытие и закрытие корзины
   cartButton.addEventListener('click', () => cartSidebar.classList.toggle('cart-open'));
   if (closeCartBtn) {
     closeCartBtn.addEventListener('click', () => cartSidebar.classList.remove('cart-open'));
@@ -33,9 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
     calculateTotal();
   });
 
-  // Карта Leaflet
+  // Инициализация карты Leaflet
   const map = L.map(mapDiv).setView([55.7558, 37.6173], 12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
 
   const greenZone = [[55.76, 37.6], [55.77, 37.61], [55.765, 37.62], [55.76, 37.61]];
   const yellowZone = [[55.75, 37.59], [55.76, 37.6], [55.755, 37.61], [55.75, 37.6]];
@@ -45,8 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
   L.polygon(yellowZone, { color: '#ffc107' }).bindPopup('Желтая зона: Доставка 200₽').addTo(map);
   L.polygon(redZone, { color: '#dc3545' }).bindPopup('Красная зона: Доставка 350₽').addTo(map);
 
-  // Меню пицц
-   const pizzas = [
+  // Меню пицц с фотографиями
+  const pizzas = [
     { name: 'Маргарита', desc: 'Классическая пицца с томатным соусом и моцареллой.', price: 300, img: 'https://unsplash.com' },
     { name: 'Пепперони', desc: 'Острый вариант с пикантной колбасой пепперони.', price: 350, img: 'https://unsplash.com' },
     { name: 'Четыре сыра', desc: 'Моцарелла, пармезан, горгонзола и чеддер.', price: 400, img: 'https://unsplash.com' },
@@ -57,14 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: 'Цезарь', desc: 'Нежное куриное филе, листья салата и пармезан.', price: 430, img: 'https://unsplash.com' }
   ];
 
-
   pizzas.forEach(pizza => {
     const pizzaItem = document.createElement('div');
     pizzaItem.className = 'pizza-item';
     pizzaItem.innerHTML = `
+      <img src="${pizza.img}" alt="${pizza.name}" class="pizza-img" onerror="this.style.display='none'">
       <h3>${pizza.name}</h3>
       <p>${pizza.desc}</p>
-      <p>Цена: от ${pizza.price}₽</p>
+      <p><strong>Цена: от ${pizza.price}₽</strong></p>
       <select class="size-select">
         <option value="25">25 см (+0₽)</option>
         <option value="30">30 см (+50₽)</option>
@@ -110,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return totalSum;
   }
 
-  // Вкладки вакансий
+  // Переключение вкладок вакансий
   tabButtons.forEach(button => {
     button.addEventListener('click', e => {
       const targetTab = e.target.dataset.target;
@@ -140,10 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
   shiftsRangeMaker.addEventListener('input', updateMakerIncome);
   document.getElementById('schedule-type').addEventListener('change', updateMakerIncome);
 
-  // Отправка в n8n
+  // Отправка данных на Webhook n8n
+  const WEBHOOK_URL = 'https://bimproekt1.ru';
+
   async function sendData(data) {
     try {
-      const res = await fetch('https://bimproekt1.ru', {
+      const res = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
@@ -156,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Оформление заказа
   checkoutForm.addEventListener('submit', e => {
     e.preventDefault();
     if (cart.length === 0) {
@@ -176,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Отклик курьера
   document.getElementById('job-app-courier').addEventListener('submit', e => {
     e.preventDefault();
     sendData({
@@ -188,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Отклик пиццемейкера
   document.getElementById('job-app-maker').addEventListener('submit', e => {
     e.preventDefault();
     sendData({
