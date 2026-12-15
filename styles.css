@@ -90,6 +90,13 @@ section h2 {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
+.pizza-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
 .pizza-item select,
 .pizza-item button {
     width: 100%;
