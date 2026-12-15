@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Печь и Тесто | Пиццерия</title>
     <link rel="stylesheet" href="styles.css">
-    <!-- Подключение Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -34,12 +33,11 @@
             <h2>Наши зоны доставки</h2>
             <div id="map"></div>
             <form id="zone-form">
-                <label for="zone">Выберите зону:</label>
+                <label for="zone-select">Выберите зону:</label>
                 <select id="zone-select">
-                    <option value="">Выберите зону</option>
-                    <option value="green">Бесплатно от 800₽</option>
-                    <option value="yellow">200₽ доставка</option>
-                    <option value="red">350₽ доставка</option>
+                    <option value="Зеленая (бесплатно)" data-price="0">Зеленая зона — Бесплатно от 800₽</option>
+                    <option value="Желтая (200₽)" data-price="200">Желтая зона — 200₽ доставка</option>
+                    <option value="Красная (350₽)" data-price="350">Красная зона — 350₽ доставка</option>
                 </select>
             </form>
         </section>
@@ -47,28 +45,28 @@
         <section id="jobs">
             <h2>Работа у нас</h2>
             <div class="tabs">
-                <button class="tab-btn active" data-target="courier">Курьерам</button>
-                <button class="tab-btn" data-target="pizzamaker">Пиццемейкерам</button>
+                <button type="button" class="tab-btn active" data-target="courier">Курьерам</button>
+                <button type="button" class="tab-btn" data-target="pizzamaker">Пиццемейкерам</button>
             </div>
             <div class="tab-content">
                 <div class="tab-pane active" id="courier">
                     <h3>Доход курьера</h3>
                     <div class="calculator">
                         <input type="range" min="2" max="7" value="2" id="shifts-range">
-                        <output for="shifts-range" id="shifts-value">2 смены</output>
+                        <output for="shifts-range" id="shifts-value">2 смены в неделю</output>
                         <select id="transport-type">
                             <option value="bike">На велосипеде</option>
                             <option value="car">На автомобиле</option>
                         </select>
-                        <p>Ваш доход: <span id="income-result">0₽</span></p>
+                        <p>Ваш доход в месяц: <span id="income-result">12000 ₽</span></p>
                     </div>
                     <form id="job-app-courier">
                         <label for="role">Должность:</label>
-                        <input type="text" id="role" value="Курайер" readonly>
+                        <input type="text" id="role" value="Курьер" readonly>
                         <label for="name">Имя:</label>
-                        <input type="text" id="name">
+                        <input type="text" id="name" required>
                         <label for="contact">Телефон или ник в Telegram:</label>
-                        <input type="text" id="contact">
+                        <input type="text" id="contact" required>
                         <button type="submit">Откликнуться</button>
                     </form>
                 </div>
@@ -76,20 +74,20 @@
                     <h3>Доход пиццемейкера</h3>
                     <div class="calculator">
                         <input type="range" min="2" max="7" value="2" id="shifts-range-maker">
-                        <output for="shifts-range-maker" id="shifts-value-maker">2 смены</output>
+                        <output for="shifts-range-maker" id="shifts-value-maker">2 смены в неделю</output>
                         <select id="schedule-type">
                             <option value="day">Дневной график</option>
                             <option value="night">Ночной график</option>
                         </select>
-                        <p>Ваш доход: <span id="income-result-maker">0₽</span></p>
+                        <p>Ваш доход в месяц: <span id="income-result-maker">14400 ₽</span></p>
                     </div>
                     <form id="job-app-maker">
                         <label for="role-maker">Должность:</label>
                         <input type="text" id="role-maker" value="Пиццемейкер" readonly>
                         <label for="name-maker">Имя:</label>
-                        <input type="text" id="name-maker">
+                        <input type="text" id="name-maker" required>
                         <label for="contact-maker">Телефон или ник в Telegram:</label>
-                        <input type="text" id="contact-maker">
+                        <input type="text" id="contact-maker" required>
                         <button type="submit">Откликнуться</button>
                     </form>
                 </div>
@@ -97,19 +95,27 @@
         </section>
 
         <aside id="cart-sidebar">
-            <h2>Корзина</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>Корзина</h2>
+                <button type="button" id="close-cart" style="cursor:pointer; padding:4px 8px;">✕</button>
+            </div>
             <form id="checkout-form">
+                <div class="cart-items" style="margin: 10px 0;"></div>
                 <label for="customer-name">Имя:</label>
-                <input type="text" id="customer-name">
+                <input type="text" id="customer-name" required>
                 <label for="customer-phone">Телефон:</label>
-                <input type="text" id="customer-phone">
+                <input type="text" id="customer-phone" required>
                 <label for="customer-address">Адрес:</label>
-                <textarea id="customer-address"></textarea>
+                <textarea id="customer-address" required></textarea>
                 <label for="zone-selected">Выбор зоны доставки:</label>
-                <select id="zone-selected"></select>
+                <select id="zone-selected">
+                    <option value="Зеленая (бесплатно)" data-price="0">Зеленая — Бесплатно от 800₽</option>
+                    <option value="Желтая (200₽)" data-price="200">Желтая — 200₽ доставка</option>
+                    <option value="Красная (350₽)" data-price="350">Красная — 350₽ доставка</option>
+                </select>
                 <label for="comment">Комментарий:</label>
                 <textarea id="comment"></textarea>
-                <p>Итоговая сумма: <span id="total-sum">0₽</span></p>
+                <p>Итоговая сумма: <span id="total-sum">0 ₽</span></p>
                 <button type="submit">Оформить заказ</button>
             </form>
         </aside>
